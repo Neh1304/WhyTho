@@ -1,0 +1,44 @@
+body {
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    background: linear-gradient(to right, #f7d794, #f3a683);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 300px;
+}
+
+input, button {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #ffb142;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff793f;
+}
+
+#statusMessage, #outputBox {
+    margin-top: 1.5rem;
+    font-weight: bold;
+}

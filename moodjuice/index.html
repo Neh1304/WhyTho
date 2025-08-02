@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MoodJuice™</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>MoodJuice™</h1>
+  <p>Upload your drink. Heal its feelings.</p>
+
+  <input type="file" id="imageInput" accept="image/*" />
+  <br />
+  <button onclick="scanMood()">Analyze Mood 🧠</button>
+  <button onclick="playCry()">Cry with Your Chai 🎻</button>
+  <button onclick="generateTweet()">Tweet My Juice's Feelings 🐦</button>
+
+  <canvas id="canvas" width="400" height="400"></canvas>
+
+  <div class="emoji" id="emojiFace">🥤</div>
+  <div id="mood"></div>
+  <div id="message"></div>
+  <div id="tweetBox"></div>
+
+  <audio id="violin">
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5f37d558e4.mp3" type="audio/mp3">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

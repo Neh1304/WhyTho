@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhyTho™</title>
+  <style>
+    :root {
+      --bg-color: #121212;
+      --card-color: #1e1e1e;
+      --text-color: #ffffff;
+      --accent-color: #ff6f61;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      overflow: hidden;
+    }
+
+    #intro {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-color);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: fadeOut 1s ease forwards;
+      animation-delay: 3s;
+    }
+
+    #intro h1 {
+      font-size: 4rem;
+      color: var(--accent-color);
+      animation: popIn 1s ease;
+    }
+
+    #intro p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #aaa;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid var(--accent-color);
+      width: 0;
+      animation: typing 2s steps(48, end) 1s forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 48ch; }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    body.loaded {
+      overflow: auto;
+    }
+
+    #container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: var(--accent-color);
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .card {
+      background-color: var(--card-color);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      opacity: 0.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro Animation Screen -->
+  <div id="intro">
+    <h1>WhyTho</h1>
+    <p>The Premium Collection of Pointless Intelligence</p>
+  </div>
+
+  <!-- Actual Content -->
+  <div id="mainContent" style="display: none;">
+    <div id="container">
+      <header>
+        <h1>WhyTho</h1>
+        <p>The Premium Collection of Pointless Intelligence</p>
+      </header>
+
+      <section class="modules">
+        <a href="kuzhiscan/index.html" class="card">
+          <h2>KuzhiScan</h2>
+          <p>Measure your appam holes with pseudo-ML precision. Who cares? We do.</p>
+        </a>
+
+        <a href="moodjuice/index.html" class="card">
+          <h2>MoodJuice</h2>
+          <p>Upload a picture of your drink and get its emotional status. Support your chai’s feelings today.</p>
+        </a>
+
+        <a href="bugpet/index.html" class="card">
+          <h2>BugPet</h2>
+          <p>Adopt a software bug. Feed it deprecated code. Let it crash your dreams with joy.</p>
+        </a>
+
+        <a href="telltime/index.html" class="card">
+          <h2>TellTime</h2>
+          <p>Delightfully Useless Facts... Delivered Right to Your Inbox!</p>
+        </a>
+
+        <a href="echomystic/index.html" class="card">
+          <h2>EchoMystic</h2>
+          <p>Whisper your secrets into the void... and watch them mystically echo back!</p>
+        </a>
+      </section>
+
+      <div class="footer">© 2025 WhyTho Inc. | Made with no purpose whatsoever</div>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+      document.body.classList.add('loaded');
+    }, 4000);
+  </script>
+</body>
+</html>

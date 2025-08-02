@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KuzhiScan™</title>
+  <script async src="https://docs.opencv.org/4.5.2/opencv.js" onload="onOpenCvReady();"></script>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    input[type="file"] {
+      margin: 1rem 0;
+    }
+
+    canvas {
+      display: none;
+    }
+
+    button {
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    #result {
+      margin-top: 2rem;
+      font-size: 1.5rem;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <h1>KuzhiScan™</h1>
+  <p>Upload your appam. We will count the holes you never meant to know.</p>
+  
+  <input type="file" id="imageInput" accept="image/*" />
+  <br>
+  <button onclick="scanImage()">Scan for Kuzhis 🕳️</button>
+
+  <canvas id="canvas" width="640" height="480"></canvas>
+  <div id="result">Result will appear here.</div>
+
+  <script>
+    function onOpenCvReady() {
+      console.log("OpenCV is ready");
+    }
+
+    function scanImage() {
+      const fileInput = document.getElementById('imageInput');
+      const canvas = document.getElementById('canvas');
+      const resultDiv = document.getElementById('result');
+
+      if (!fileInput.files.length) {
+        alert("Please upload an image!");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          const src = cv.imread(canvas);
+          const gray = new cv.Mat();
+          const blur = new cv.Mat();
+          const thresh = new cv.Mat();
+
+          cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+          cv.GaussianBlur(gray, blur, new cv.Size(7, 7), 2, 2);
+          cv.threshold(blur, thresh, 80, 255, cv.THRESH_BINARY_INV);
+
+          const contours = new cv.MatVector();
+          const hierarchy = new cv.Mat();
+          cv.findContours(thresh, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+
+          let count = 0;
+          for (let i = 0; i < contours.size(); i++) {
+            const area = cv.contourArea(contours.get(i));
+            if (area > 100 && area < 5000) {  // Adjust for small or big blobs
+              count++;
+            }
+          }
+
+          resultDiv.innerText = `🕳️ Total Appam Kuzhis Found: ${count}`;
+
+          src.delete(); gray.delete(); blur.delete(); thresh.delete();
+          contours.delete(); hierarchy.delete();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BugPet™</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🐛 BugPet™</h1>
+    <p class="tagline">Your emotional support bug. Warning: It may overreact.</p>
+
+    <input type="text" id="bugName" placeholder="Name your bug..." />
+    <input type="text" id="userNickname" placeholder="What should your bug call you?" />
+    <button onclick="adoptBug()">Adopt Bug 🐣</button>
+
+    <div id="bugCard" class="hidden">
+      <h2 id="bugDisplayName"></h2>
+      <div class="bugFace">🪲</div>
+      <p id="bugStats">Hunger: 0/10</p>
+      <p id="bugMood" class="moodBox">Mood: Curious</p>
+
+      <textarea id="codeInput" placeholder="Feed some code..."></textarea>
+      <button onclick="feedBug()">Feed Bug 🍜</button>
+
+      <p id="reaction" class="reactionMsg"></p>
+
+      <hr />
+      <h3>Talk to your bug 🫶</h3>
+      <textarea id="userMessage" placeholder="Share your thoughts..."></textarea>
+      <button onclick="chatWithBug()">Send 💬</button>
+      <div id="chatResponse" class="chatBox"></div>
+    </div>
+  </div>
+
+  <footer>🪲 Made with 🧃 by MoodLabs</footer>
+  <script src="script.js"></script>
+</body>
+</html>
